@@ -9,8 +9,6 @@ services:
     volumes:
       - .:/var/www/html
       - /var/www/html/vendor
-    env_file:
-      - .env
     depends_on:
       db:
         condition: service_healthy
@@ -36,6 +34,21 @@ services:
       retries: 5
     networks:
       - kasbify
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: kasbify_pgadmin
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@example.com
+      PGADMIN_DEFAULT_PASSWORD: admin123
+    ports:
+      - "5050:80"
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    depends_on:
+      - db
+    networks:
+      - kasbify
 
 networks:
   kasbify:
@@ -43,3 +56,4 @@ networks:
 
 volumes:
   kasbify_db_data:
+  pgadmin_data:
