@@ -1,58 +1,278 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Kasbify
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+یک RESTful API برای مدیریت وظایف بین مدیران و اعضای تیم در فروشگاه‌های مختلف، با تمرکز بر امنیت، جداسازی داده‌ها و ثبت تاریخچه تغییرات.
 
-## About Laravel
+## معرفی پروژه
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+**Kasbify** یک پروژه بک‌اند مستقل است که با هدف پیاده‌سازی یک سیستم مدیریت وظایف برای فروشگاه‌ها توسعه داده شده است. این پروژه با استفاده از تکنولوژی‌های زیر پیاده‌سازی شده است:
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- **PHP 8.5** و **Laravel 13** – فریم‌ورک و زبان برنامه‌نویسی بک‌اند
+- **PostgreSQL 15** – پایگاه داده رابطه‌ای
+- **Laravel Sanctum** – احراز هویت مبتنی بر توکن
+- **Pest / PHPUnit** – تست خودکار
+- **Docker و Docker Compose** – راه‌اندازی محیط اجرا و سرویس‌های موردنیاز
+- **Postman** – تست و اجرای درخواست‌های API
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+این پروژه از چند فروشگاه و عضویت کاربران در فروشگاه‌های مختلف پشتیبانی می‌کند. هر کاربر می‌تواند در فروشگاه‌های مختلف نقش متفاوتی داشته باشد؛ برای مثال، در یک فروشگاه مدیر و در فروشگاه دیگری عضو عادی باشد.
 
-## Learning Laravel
+مدیریت وظایف، تخصیص وظایف به اعضا، تغییر وضعیت، ثبت دیدگاه‌ها، مشاهده تاریخچه تغییرات و دریافت گزارش از قابلیت‌های اصلی سیستم هستند.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## مستندات پروژه
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+پوشه `docs/` شامل مستندات فنی و راهنمای استفاده از پروژه است:
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+| فایل | توضیحات |
+|---|---|
+| `known-limitations.md` | محدودیت‌های شناخته‌شده و موارد خارج از محدوده پروژه |
+| `database-performance.md` | بررسی عملکرد پایگاه داده و نتایج اجرای دستور `EXPLAIN` |
+| `demo-guide.md` | راهنمای اجرای سناریوی دمو و اجرای مرحله‌به‌مرحله Postman Collection برای منتور |
+| `erd.jpg` | تصویر نمودار موجودیت‌ها و روابط پایگاه داده (ER Diagram) |
+| `openapi.yaml` | مستندات API بر اساس استاندارد OpenAPI |
+| `data-dictionary.md` | توضیحات جداول، ستون‌ها، محدودیت‌ها و ایندکس‌های پایگاه داده |
+| `test-results.md` | خروجی آخرین اجرای مجموعه تست‌های خودکار پروژه |
 
-## Agentic Development
+همچنین پوشه `postman/` شامل Postman Collection و Environment موردنیاز برای ارسال درخواست‌ها و بررسی API است.
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+برای اجرای سناریوی دمو، پیشنهاد می‌شود ابتدا فایل `docs/demo-guide.md` مطالعه شود.
+
+## پیش‌نیازها
+
+برای اجرای پروژه با روش پیشنهادی، موارد زیر لازم است:
+
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) با Docker Compose
+- [Git](https://git-scm.com/) برای دریافت مخزن پروژه
+- [Postman](https://www.postman.com/) برای تست API (اختیاری، اما برای اجرای دمو پیشنهاد می‌شود)
+
+در این روش نیازی به نصب جداگانه PHP، Composer یا PostgreSQL روی سیستم میزبان نیست؛ این وابستگی‌ها در محیط Docker فراهم شده‌اند.
+
+## دریافت پروژه
+
+ابتدا مخزن پروژه را دریافت کنید:
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone <repository-url>
+cd Kasbify
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+به‌جای `<repository-url>` آدرس مخزن Git پروژه را قرار دهید.
 
-## Contributing
+## تنظیم متغیرهای محیطی
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+فایل نمونه تنظیمات محیطی در ریشه پروژه با نام `.env.example` قرار دارد.
 
-## Code of Conduct
+یک نسخه از آن برای محیط محلی ایجاد کنید:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+**Windows PowerShell:**
 
-## Security Vulnerabilities
+```powershell
+Copy-Item .env.example .env
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+سپس فایل `.env` را بررسی کنید. مقادیر موردنیاز برای اجرای پروژه با Docker به شکل زیر هستند:
 
-## License
+```env
+APP_NAME=Kasbify
+APP_ENV=local
+APP_KEY=
+APP_DEBUG=true
+APP_URL=http://localhost:8000
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+DB_CONNECTION=pgsql
+DB_HOST=db
+DB_PORT=5432
+DB_DATABASE=kasbify
+DB_USERNAME=kasbify
+DB_PASSWORD=kasbify_dev_password
+
+SESSION_DRIVER=file
+CACHE_STORE=file
+QUEUE_CONNECTION=sync
+```
+
+> **نکته امنیتی:** مقادیر بالا صرفاً برای محیط توسعه و اجرای محلی پروژه هستند. فایل `.env` شامل تنظیمات محلی است و نباید در مخزن Git قرار بگیرد. فایل `.env.example` بدون کلیدها و اطلاعات محرمانه واقعی، برای راهنمایی در تنظیم محیط ارائه شده است.
+
+## راه‌اندازی پروژه
+
+### ۱. ساخت و اجرای کانتینرها
+
+در ریشه پروژه دستور زیر را اجرا کنید:
+
+```bash
+docker compose up -d --build
+```
+
+این دستور سرویس‌های زیر را راه‌اندازی می‌کند:
+
+- **app:** محیط اجرای برنامه Laravel
+- **db:** پایگاه داده PostgreSQL
+- **pgadmin:** ابزار مدیریت گرافیکی PostgreSQL
+
+### ۲. تولید کلید برنامه
+
+پس از راه‌اندازی کانتینرها، کلید اختصاصی Laravel را تولید کنید:
+
+```bash
+docker compose exec app php artisan key:generate
+```
+
+این دستور مقدار `APP_KEY` را در فایل `.env` تنظیم می‌کند.
+
+### ۳. اجرای Migrationها
+
+برای ایجاد جداول و ساختار پایگاه داده، دستور زیر را اجرا کنید:
+
+```bash
+docker compose exec app php artisan migrate
+```
+
+Migrationها جداول موردنیاز پروژه، روابط بین آن‌ها، محدودیت‌های پایگاه داده و ایندکس‌های تعریف‌شده را ایجاد می‌کنند.
+
+### ۴. اجرای Seederها
+
+برای ایجاد داده‌های اولیه و حساب‌های آزمایشی، دستور زیر را اجرا کنید:
+
+```bash
+docker compose exec app php artisan db:seed
+```
+
+Seederها اطلاعات اولیه موردنیاز برای اجرای پروژه و بررسی قابلیت‌های آن را ایجاد می‌کنند؛ از جمله کاربران آزمایشی، فروشگاه‌ها، عضویت‌ها و وظایف نمونه.
+
+> توجه: دستور `db:seed` داده‌های اولیه را به پایگاه داده اضافه می‌کند. برای اجرای معمول پروژه نیازی به اجرای مجدد آن نیست.
+
+## اجرای برنامه
+
+پس از انجام مراحل بالا، برنامه از طریق آدرس زیر در دسترس خواهد بود:
+
+```text
+http://localhost:8000
+```
+
+برای بررسی وضعیت کانتینرها می‌توانید از دستور زیر استفاده کنید:
+
+```bash
+docker compose ps
+```
+
+برای مشاهده لاگ سرویس برنامه:
+
+```bash
+docker compose logs -f app
+```
+
+## حساب‌های کاربری آزمایشی
+
+برای ورود به سیستم و تست API می‌توانید از حساب‌های زیر استفاده کنید:
+
+| نقش | نام کاربری (Email) | رمز عبور |
+|---|---|---|
+| مدیر فروشگاه A | `alice@example.com` | `password123` |
+| عضو عادی (Staff) | `bob@example.com` | `password123` |
+| مدیر فروشگاه B | `charlie@example.com` | `password123` |
+
+این حساب‌ها توسط Seederهای پروژه ایجاد می‌شوند و صرفاً برای تست و اجرای دمو در نظر گرفته شده‌اند.
+
+**نکته:** نقش کاربران به فروشگاه وابسته است؛ بنابراین یک کاربر ممکن است در فروشگاه‌های مختلف نقش‌های متفاوتی داشته باشد.
+
+## اجرای تست‌های خودکار
+
+پروژه از تست‌های خودکار برای بررسی عملکرد API، قوانین دسترسی، اعتبارسنجی، جداسازی داده‌های فروشگاه‌ها و منطق تغییر وضعیت وظایف استفاده می‌کند.
+
+### ۱. ایجاد پایگاه داده تست
+
+تست‌ها از پایگاه داده جداگانه‌ای با نام `kasbify_test` استفاده می‌کنند تا داده‌های محیط توسعه تحت تأثیر اجرای تست‌ها قرار نگیرند.
+
+در صورت ایجاد نشدن این پایگاه داده، دستور زیر را اجرا کنید:
+
+```bash
+docker compose exec db createdb -U kasbify kasbify_test
+```
+
+تنظیمات اتصال به این پایگاه داده در فایل `.env.testing` قرار دارد.
+
+### ۲. اجرای تست‌ها
+
+برای اجرای کل مجموعه تست‌ها از دستور زیر استفاده کنید:
+
+```bash
+docker compose exec app php artisan test
+```
+
+برای اجرای تست‌ها با جزئیات بیشتر:
+
+```bash
+docker compose exec app php artisan test --testdox
+```
+
+> **نکته:** تست‌ها به پایگاه داده مخصوص خود متصل می‌شوند. از تنظیم صحیح `.env.testing` و وجود پایگاه داده `kasbify_test` اطمینان حاصل کنید.
+
+نتایج آخرین اجرای تست‌ها در فایل `docs/test-results.md` ثبت شده‌اند.
+
+## ابزارهای جانبی
+
+### Postman
+
+برای بررسی API می‌توانید فایل‌های موجود در پوشه `postman/` را در Postman وارد کنید:
+
+1. فایل Collection پروژه را Import کنید.
+2. فایل Environment مربوط به پروژه را نیز Import کنید.
+3. مقادیر موردنیاز حساب‌های کاربری آزمایشی را در Environment وارد کنید.
+4. مقدار `base_url` را روی آدرس زیر قرار دهید:
+
+   ```text
+   http://localhost:8000/api/v1
+   ```
+
+5. درخواست‌ها را مطابق ترتیب و وابستگی‌های توضیح‌داده‌شده در `docs/demo-guide.md` اجرا کنید.
+
+در این Collection، برخی درخواست‌ها مقادیر موردنیاز درخواست‌های بعدی را به‌صورت خودکار در متغیرهای Environment ذخیره می‌کنند. به همین دلیل، اجرای درخواست‌ها به ترتیب راهنمای دمو اهمیت دارد.
+
+### pgAdmin
+
+برای دسترسی به ابزار مدیریت پایگاه داده، آدرس زیر را در مرورگر باز کنید:
+
+```text
+http://localhost:5050
+```
+
+اطلاعات ورود پیش‌فرض محیط توسعه:
+
+```text
+Email: admin@example.com
+Password: admin123
+```
+
+برای ثبت اتصال PostgreSQL در pgAdmin از تنظیمات زیر استفاده کنید:
+
+| گزینه | مقدار |
+|---|---|
+| Host | `db` |
+| Port | `5432` |
+| Maintenance Database | `kasbify` |
+| Username | `kasbify` |
+| Password | `kasbify_dev_password` |
+
+توجه داشته باشید که هنگام اتصال از داخل pgAdmin باید از نام سرویس Docker یعنی `db` و پورت داخلی `5432` استفاده شود.
+
+## توقف سرویس‌ها
+
+برای متوقف کردن سرویس‌های پروژه:
+
+```bash
+docker compose down
+```
+
+این دستور کانتینرها را متوقف و حذف می‌کند، اما داده‌های ذخیره‌شده در Volume پایگاه داده را حفظ می‌کند.
+
+برای حذف Volumeها و داده‌های ذخیره‌شده نیز می‌توان از دستور زیر استفاده کرد:
+
+```bash
+docker compose down -v
+```
+
+> **هشدار:** دستور دوم داده‌های ذخیره‌شده در Volumeها، از جمله اطلاعات پایگاه داده، را حذف می‌کند. فقط در صورت اطمینان از عدم نیاز به داده‌ها از آن استفاده کنید.
+
+## جمع‌بندی
+
+با انجام مراحل این راهنما، پروژه Kasbify در محیط Docker اجرا می‌شود و امکان بررسی API، داده‌های اولیه، قوانین دسترسی و تست‌های خودکار فراهم خواهد بود.
+
+برای آشنایی با ساختار پایگاه داده، جزئیات API، محدودیت‌های پروژه و سناریوی اجرای دمو، مستندات موجود در پوشه `docs/` را مطالعه کنید.
