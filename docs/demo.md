@@ -44,7 +44,7 @@ http://127.0.0.1:8000/api/v1
 | نقش | ایمیل | رمز عبور |
 |---|---|---|
 | Manager | Alice@example.com | password123 |
-| Staff | bob@example.com | password234 |
+| Staff | bob@example.com | password123 |
 
 این اطلاعات صرفاً برای محیط آزمایشی و اجرای دمو هستند و نباید در محیط Production استفاده شوند.
 
